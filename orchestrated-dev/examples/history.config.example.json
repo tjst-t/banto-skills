@@ -1,0 +1,54 @@
+{
+  "title": "開発の記録",
+  "project": "example-iaas",
+  "timezone": "Asia/Tokyo",
+  "startDate": "2026-01-05",
+  "ref": "main",
+  "firstParent": true,
+  "refPattern": "#(\\d+)",
+  "backlog": { "gitRef": "backlog", "path": "tasks.json" },
+  "areas": [
+    { "key": "cp", "name": "制御プレーン", "color": "#2b59c9", "colorDark": "#7ea2ff",
+      "paths": ["internal/controlplane", "cmd/controller", "api/"] },
+    { "key": "host", "name": "ホスト・計算", "color": "#0b8a6c", "colorDark": "#43c9a4",
+      "paths": ["internal/agent", "internal/compute", "cmd/agent", "image/"] },
+    { "key": "net", "name": "ネットワーク", "color": "#0a7fa3", "colorDark": "#4cc0e6",
+      "paths": ["internal/network"] },
+    { "key": "sto", "name": "ストレージ", "color": "#a87708", "colorDark": "#e2b341",
+      "paths": ["internal/storage", "internal/backup", "cmd/storage"] },
+    { "key": "sec", "name": "認証・PKI", "color": "#7149c6", "colorDark": "#b195f5",
+      "paths": ["internal/pki", "internal/auth"] },
+    { "key": "obs", "name": "観測", "color": "#5f8420", "colorDark": "#9ccc5a",
+      "paths": ["internal/metrics", "deploy/monitoring"] },
+    { "key": "api", "name": "API・CLI・Web", "color": "#b53d82", "colorDark": "#ef7fbf",
+      "paths": ["cmd/cli", "internal/webui"] },
+    { "key": "dev", "name": "検証環境・E2E・構造", "color": "#5f6b78", "colorDark": "#9aa7b5",
+      "paths": ["api/gen/"], "weight": 0.25, "default": true }
+  ],
+  "stats": {
+    "exclude": ["api/gen/", "docs/history/"],
+    "lines": [
+      { "key": "go", "name": "Go 本体", "include": ["*.go"], "exclude": ["*_test.go"] },
+      { "key": "goTest", "name": "Go テスト", "include": ["*_test.go"] },
+      { "key": "sh", "name": "シェル", "include": ["*.sh"] },
+      { "key": "md", "name": "Markdown", "include": ["*.md"] },
+      { "key": "sql", "name": "SQL", "include": ["*.sql"] },
+      { "key": "proto", "name": "proto", "include": ["*.proto"] }
+    ],
+    "counts": [
+      { "key": "stages", "name": "E2E の段階", "regex": "^e2e/stage(\\w+)/" },
+      { "key": "binaries", "name": "バイナリ", "regex": "^cmd/([^/]+)/" },
+      { "key": "packages", "name": "Go のパッケージ", "regex": "^(.*)/[^/]*\\.go$" }
+    ],
+    "commands": [],
+    "tags": [
+      { "key": "e2e", "name": "E2E の全体実行", "pattern": "e2e-pass-*" }
+    ],
+    "trend": [
+      { "title": "日ごとのコミット", "kind": "bar", "keys": ["commits"] },
+      { "title": "累計コミット", "kind": "line", "keys": ["cumCommits"] },
+      { "title": "Go の行数", "kind": "line", "keys": ["go", "goTest"], "names": ["本体", "テスト"] },
+      { "title": "E2E の段階の数", "kind": "step", "keys": ["stages"] }
+    ]
+  }
+}

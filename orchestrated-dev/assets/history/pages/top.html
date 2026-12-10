@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いまの全体像：開発の記録</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/areas.css">
+<style>
+  /* 全体像のページ専用。色は style.css と areas.css の CSS 変数だけを使う */
+  .top-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: end; margin-bottom: 10px; }
+  .top-head h1 { font-size: 40px; margin: 0; }
+  .asof { font-size: 12px; color: var(--ink-2); text-align: right; line-height: 1.6; }
+  .asof .hash { color: var(--ink); }
+
+  /* 構成図：本文の幅いっぱいに。層ごとに領域の色の帯を敷く */
+  figure.hero { margin: 22px 0 10px; }
+  figure.hero svg { max-width: none; }
+  svg .band { fill: color-mix(in srgb, var(--c) 7%, var(--sky)); }
+  svg .band-l { font-family: var(--serif); font-weight: 700; font-size: 14px; fill: var(--c); letter-spacing: .04em; }
+  .hero-legend { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+  .hero-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+
+  /* 数値は文の中と図の注記に置く */
+  .num { font-family: var(--serif); font-weight: 700; font-size: 1.18em; font-variant-numeric: tabular-nums; }
+  .facts { display: grid; grid-template-columns: 9em 1fr; gap: 4px 16px; font-size: 13.5px; max-width: 54em; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .facts dt { color: var(--ink-2); font-weight: 600; font-size: 12.5px; padding-top: 2px; }
+  .facts dd { margin: 0; }
+
+  /* 推移のグラフ */
+  .trend-wrap { position: relative; }
+  .trend svg .t-panel { font-family: var(--serif); font-weight: 700; font-size: 13px; }
+  .trend svg .bar { fill: var(--ink-2); }
+  .trend svg .line { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  .trend svg .line-2 { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+  .trend svg .cross { stroke: var(--ink-2); stroke-width: 1; }
+  .trend svg .dot { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+  .trend svg .hit { fill: transparent; cursor: crosshair; }
+  .tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+         padding: 6px 10px; font-size: 12px; line-height: 1.6; white-space: nowrap; display: none; box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 14%, transparent); }
+  .tip b { font-family: var(--serif); }
+  .tip span { display: block; font-variant-numeric: tabular-nums; }
+  details.data-table summary { cursor: pointer; font-size: 13px; color: var(--ink-2); margin: 6px 0; }
+  details.data-table table td { font-variant-numeric: tabular-nums; }
+  .strata-fig svg .seg-gap { stroke: var(--paper); stroke-width: 2; }
+
+  .flows h3 { margin-top: 34px; }
+  .flows h3 small { font-family: var(--sans); font-weight: 400; color: var(--ink-2); margin-left: 8px; }
+  table.parts td:first-child { white-space: nowrap; font-family: var(--mono); font-size: 12.5px; }
+  table.parts td i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+  .next { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+
+  @media (max-width: 760px) {
+    .top-head { grid-template-columns: 1fr; }
+    .top-head h1 { font-size: 30px; }
+    .asof { text-align: left; }
+    figure.hero svg { min-width: 760px; }
+    .facts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<!-- 全体像のページのひな形。「ここに〜を書く」のコメントの所を、その Project の中身に置き換える。
+     数値は HTML に直接書かず、data-stat="<キー>" の要素に assets/stats.js から入る（キーは stats.js の中身のとおり。
+     例 commits・activeDays・now.lines・now.<lines や counts のキー>・tags.<キー>.count・backlog.task.done）。
+     図の領域のクラスは history.config.json の areas のキー（下の例の core・data・ui・dev は書き換える）。 -->
+<body data-date="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+    <marker id="ah-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker>
+  </defs>
+</svg>
+<main class="page">
+
+  <header>
+    <div class="top-head">
+      <div>
+        <h1>いまの全体像</h1>
+      </div>
+      <div class="asof">データの時点 <span data-stat="generatedAt">—</span><br>main の <span class="hash" data-stat="head">—</span></div>
+    </div>
+    <!-- ここに、システムが何をするものか・状態のマスターはどこか・仕様のマスターの文書はどれか、を 2〜4 文で書く -->
+    <p class="lede">（ここにシステムの概要を書く。何を提供するか、主な部品は何か、仕様のマスターはどの文書か。）</p>
+  </header>
+
+  <!-- ===== 構成図：いまの構成を 1 枚の図にする。層（帯）ごとに領域の色を付け、部品の箱と主な流れの矢印を置く ===== -->
+  <figure class="hero">
+    <svg viewBox="0 0 960 330" role="img" aria-label="構成図の例。上から入口、中核、データの層">
+      <g class="ui"><rect class="band" x="0" y="0" width="960" height="100"/><text class="band-l" x="20" y="24">入口</text></g>
+      <g class="core"><rect class="band" x="0" y="100" width="960" height="120"/><text class="band-l" x="20" y="124">中核</text></g>
+      <g class="data"><rect class="band" x="0" y="220" width="960" height="110"/><text class="band-l" x="20" y="244">データ</text></g>
+
+      <g class="ui">
+        <rect class="tint" x="180" y="34" width="180" height="48" rx="6"/><text x="270" y="63" text-anchor="middle">利用者</text>
+        <rect class="tint" x="560" y="34" width="220" height="48" rx="6"/><text x="670" y="63" text-anchor="middle" class="t-b">API</text>
+      </g>
+      <g class="core">
+        <rect class="tint" x="560" y="140" width="220" height="56" rx="6"/><text x="670" y="164" text-anchor="middle">部品 A</text><text x="670" y="182" text-anchor="middle" class="t-s">役割をひとことで</text>
+      </g>
+      <g class="data">
+        <rect class="tint" x="560" y="258" width="220" height="52" rx="6"/><text x="670" y="289" text-anchor="middle">データベース</text>
+      </g>
+      <path class="ln" d="M360,58 H556" marker-end="url(#ah)"/>
+      <path class="ln" d="M670,82 V136" marker-end="url(#ah)"/>
+      <path class="ln" d="M670,196 V254" marker-end="url(#ah)"/>
+      <text x="460" y="50" text-anchor="middle" class="t-s">HTTPS</text>
+    </svg>
+    <figcaption>（ここに図の読み方を書く：層の分け方、色が表す領域、障害のときに何が動き続けるか。）</figcaption>
+    <div class="hero-legend" data-area-legend aria-hidden="true"></div>
+  </figure>
+
+  <!-- ===== 数値と推移（stats.js から入る。消さずに残す） ===== -->
+  <h2>ここまでの規模</h2>
+  <p class="prose"><span data-stat="firstDay">—</span> に開発を始め、<span data-stat="lastDay">—</span> までにコミットのあった日は <span class="num" data-stat="activeDays">—</span> 日、main へのコミットは <span class="num" data-stat="commits">—</span>。行数は <span class="num" data-stat="now.lines">—</span>、ファイルは <span class="num" data-stat="now.files">—</span>。</p>
+  <p class="prose muted" data-stat-empty hidden>まだ集計がない。<code>tools/collect.py stats</code> を実行すると、ここに数値と推移が出る。</p>
+
+  <figure class="trend">
+    <div class="trend-wrap" id="trend-wrap">
+      <svg id="trend" viewBox="0 0 760 240" role="img" aria-label="日ごとのコミット数などの推移"></svg>
+      <div class="tip" id="trend-tip" role="status" aria-live="polite"></div>
+    </div>
+    <figcaption>日ごとの推移。段ごとに縦の目盛りが別々で、横の日付だけを共有する。グラフの上にポインタを置くと、その日の値が出る。行数はその日の最後のコミットの時点。段の組み方は <code>history.config.json</code> の <code>stats.trend</code>。</figcaption>
+    <details class="data-table"><summary>数値の表で見る</summary><div id="trend-table"></div></details>
+  </figure>
+
+  <figure class="strata-fig">
+    <svg id="strata" viewBox="0 0 760 170" role="img" aria-label="いまの行数の内訳と、Backlog の項目の完了と残り"></svg>
+    <figcaption>上：いまの行数の内訳（<code>stats.lines</code> の区分）。下：Backlog の項目。完了は story・task・bug の順に、残り（未着手・作業中）は右の薄い部分。</figcaption>
+  </figure>
+
+  <dl class="facts">
+    <dt>データの時点</dt><dd><span data-stat="generatedAt">—</span>（main の <span class="hash" data-stat="head">—</span>）。<code>tools/collect.py stats</code> が書き出す <code>assets/stats.js</code> から描く</dd>
+    <!-- 例：タグの数を出すとき <dt>リリース</dt><dd><span data-stat="tags.releases.count">—</span> 個。最後は <code data-stat="tags.releases.last">—</code></dd> -->
+  </dl>
+
+  <!-- ===== 主な流れ：要の処理を 2〜5 個、短い説明と図で ===== -->
+  <h2>主な流れ</h2>
+  <div class="flows">
+    <h3>（流れの名前）<small>仕様の節</small></h3>
+    <p class="prose">（ここに、要求がどの部品をどの順に通り、状態がどこに書かれるかを書く。）</p>
+  </div>
+
+  <!-- ===== 部品の一覧 ===== -->
+  <h2>部品</h2>
+  <table class="parts">
+    <thead><tr><th>部品</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr class="c-core"><td><i></i>部品 A</td><td>（ここに役割を書く）</td></tr>
+    </tbody>
+  </table>
+
+  <p class="next">日ごとに何が追加され、何が修正され、何を決めたかは、左のインデックスから日を選ぶと読める。</p>
+</main>
+<script src="../assets/config.js"></script>
+<script src="../assets/stats.js"></script>
+<script src="../assets/page.js"></script>
+<script src="../assets/top.js"></script>
+</body>
+</html>

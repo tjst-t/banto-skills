@@ -1,0 +1,33 @@
+{
+  "title": "<Project 名> 開発の記録",
+  "project": "<Project 名>",
+  "timezone": "Asia/Tokyo",
+  "startDate": null,
+  "ref": "main",
+  "firstParent": true,
+  "refPattern": "#(\\d+)",
+  "backlog": { "gitRef": "backlog", "path": "tasks.json" },
+  "areas": [
+    { "key": "core", "name": "中核", "color": "#2b59c9", "colorDark": "#7ea2ff", "paths": ["src/core/", "internal/"] },
+    { "key": "data", "name": "データ", "color": "#a87708", "colorDark": "#e2b341", "paths": ["src/db/", "*.sql"] },
+    { "key": "sec", "name": "認証", "color": "#7149c6", "colorDark": "#b195f5", "paths": ["src/auth/"] },
+    { "key": "ui", "name": "API・画面", "color": "#b53d82", "colorDark": "#ef7fbf", "paths": ["src/api/", "web/"] },
+    { "key": "dev", "name": "開発基盤・文書", "color": "#5f6b78", "colorDark": "#9aa7b5", "paths": [], "weight": 0.25, "default": true }
+  ],
+  "stats": {
+    "exclude": ["docs/history/"],
+    "lines": [
+      { "key": "code", "name": "コード", "include": ["*.py", "*.go", "*.ts", "*.js"], "exclude": ["*_test.*", "tests/", "docs/"] },
+      { "key": "test", "name": "テスト", "include": ["*_test.*", "tests/"] },
+      { "key": "doc", "name": "文書", "include": ["*.md"] }
+    ],
+    "counts": [
+      { "key": "dirs", "name": "ディレクトリ", "regex": "^(.*)/[^/]+$" }
+    ],
+    "commands": [],
+    "tags": [
+      { "key": "releases", "name": "リリース", "pattern": "v*" }
+    ],
+    "trend": null
+  }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いま持っている機能：開発の記録</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/areas.css">
+<style>
+  /* 機能一覧のページ専用。色は style.css と areas.css の CSS 変数だけを使う */
+  .top-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: end; margin-bottom: 10px; }
+  .top-head h1 { font-size: 40px; margin: 0; }
+  .asof { font-size: 12px; color: var(--ink-2); text-align: right; line-height: 1.6; }
+  .asof .hash { color: var(--ink); }
+
+  /* 領域ごとの機能の数（タイル。assets/features.js が描く） */
+  figure.tiles { margin: 22px 0 6px; }
+  .tiles-legend { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+  .tiles-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .tiles-legend i.full { background: var(--ink-2); }
+  .tiles-legend i.part { background: var(--haze); border: 1.4px dashed var(--ink-2); }
+
+  /* 領域への目次（assets/features.js が作る） */
+  .area-toc { display: grid; grid-template-columns: repeat(4, 1fr); margin: 22px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .area-toc a { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px 9px 0; color: var(--ink); text-decoration: none; font-size: 14px; border-bottom: 1px solid var(--rule); }
+  .area-toc a::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c, var(--ink-2)); transform: translateY(1px); }
+  .area-toc a span { margin-left: auto; color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .area-toc a:hover { background: var(--haze); }
+
+  /* 領域の頭 */
+  .area-head { margin: 60px 0 16px; padding: 14px 18px 12px; background: color-mix(in srgb, var(--c) 9%, var(--paper)); border-left: 6px solid var(--c); border-radius: 0 6px 6px 0; }
+  .area-head h2 { margin: 0; padding: 0; border-top: 0; font-size: 24px; }
+  .area-head h2 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--ink-2); margin-left: 10px; }
+  .area-head p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); max-width: 56em; }
+
+  /* 機能のカード */
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 14px; }
+  .feat { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--c); border-radius: 6px; padding: 11px 14px 9px; font-size: 13.5px; line-height: 1.7; }
+  .feat.partial { border-top-style: dashed; }
+  .feat h3 { font-size: 15.5px; margin: 0 0 5px; }
+  .feat p { margin: 0 0 7px; }
+  .feat .keys { list-style: none; margin: 0 0 7px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 5px; }
+  .feat .keys code { font-size: 11.5px; }
+  .feat .rest { font-size: 12.5px; color: var(--ink-2); border-left: 2px dashed var(--c); padding-left: 8px; }
+  .feat .fref { margin: auto 0 0; padding-top: 2px; font-size: 12px; color: var(--ink-2); }
+  .feat .fref a { color: var(--ink-2); }
+  .badge { display: inline-block; font-family: var(--sans); font-size: 11px; font-weight: 600; line-height: 1.5; padding: 0 6px; margin-left: 6px; border: 1px dashed var(--c); border-radius: 3px; color: var(--c); vertical-align: 2px; }
+
+  /* これから */
+  .todo { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 28px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+  .todo li { position: relative; padding: 5px 0 5px 16px; border-bottom: 1px dotted var(--rule); }
+  .todo li::before { content: ""; position: absolute; left: 0; top: 12px; width: 8px; height: 8px; border-radius: 2px; border: 1.4px solid var(--c, var(--ink-2)); }
+  .todo b { font-weight: 600; }
+  .todo .st { font-size: 11.5px; color: var(--ink-2); margin-left: 4px; }
+  h3.todo-h { margin: 26px 0 4px; font-size: 16px; }
+
+  .next { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+
+  @media (max-width: 760px) {
+    .top-head { grid-template-columns: 1fr; }
+    .top-head h1 { font-size: 30px; }
+    .asof { text-align: left; }
+    .area-toc { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<!-- 機能一覧のページのひな形。領域ごとに section を 1 つ置き、その中に機能のカード（article.feat）を並べる。
+     section の class="c-<キー>" と data-area="<キー>" は history.config.json の areas のキー（下の例の core・ui は書き換える）。
+     実装の有無は仕様ではなくコード（API の経路の一覧・コマンド・テスト）で確認して書く。一部だけのものは class="feat partial"。
+     タイル・目次・件数は assets/features.js がカードから数えて作る。基準の commit と日付は手で書き、機能が入った・変わった日に更新する。 -->
+<body>
+<main class="page">
+
+  <header>
+    <div class="top-head">
+      <div>
+        <h1>いま持っている機能</h1>
+      </div>
+      <div class="asof">基準 YYYY-MM-DD<br>main の <span class="hash">0000000</span></div>
+    </div>
+    <p class="lede">main の <span class="hash">0000000</span>（YYYY-MM-DD）の時点で、コードに入っている機能を領域ごとに並べた。実装の有無は、仕様の記述ではなくコードとテストで確認した。</p>
+
+    <figure class="tiles">
+      <svg id="tiles" viewBox="0 0 760 60" role="img" aria-label="領域ごとの機能の数"></svg>
+      <div class="tiles-legend"><span><i class="full"></i>実装済み（1 マスが 1 機能）</span><span><i class="part"></i>一部だけ実装</span><span id="tiles-total"></span></div>
+    </figure>
+
+    <nav class="area-toc" id="area-toc" aria-label="領域">
+      <a href="#todo" data-toc-last style="grid-column: 1 / -1">これから（未実装・進行中）<span></span></a>
+    </nav>
+  </header>
+
+  <!-- ===================== 領域の節の例（領域ごとに 1 つ。ここに機能を並べる） ===================== -->
+  <section class="c-core" id="core" data-area="core">
+    <div class="area-head">
+      <h2 data-area-name><small data-feat-count></small></h2>
+      <p>（ここに、この領域が担当することを 1〜2 文で書く。）</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <h3>機能の名前</h3>
+        <p>（ここに、何ができるか・どういう仕組みかを 2〜4 文で書く。）</p>
+        <ul class="keys"><li><code>主な API</code></li><li><code>表の名前</code></li><li><code>フラグ</code></li></ul>
+        <p class="fref">仕様の節 ・ <a data-day="YYYY-MM-DD">入った日</a></p>
+      </article>
+      <article class="feat partial">
+        <h3>一部だけの機能<span class="badge">一部</span></h3>
+        <p>（ここに、できていることを書く。）</p>
+        <p class="rest">残り：できていないこと（Backlog の番号）。</p>
+        <p class="fref">仕様の節</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="c-ui" id="ui" data-area="ui">
+    <div class="area-head">
+      <h2 data-area-name><small data-feat-count></small></h2>
+      <p>（ここに、この領域が担当することを書く。）</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <h3>機能の名前</h3>
+        <p>（ここに説明を書く。）</p>
+        <p class="fref">仕様の節</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== これから ===================== -->
+  <h2 id="todo">これから（未実装・進行中）</h2>
+  <p class="prose">Backlog で進行中・未着手のものと、仕様に書いてあるがコードに見当たらないもの。</p>
+
+  <h3 class="todo-h">進行中</h3>
+  <ul class="todo">
+    <li class="c-core"><b>（項目の名前）</b><span class="st">#番号 進行中</span><br>（ここに要点を書く。）</li>
+  </ul>
+
+  <h3 class="todo-h">仕様にあり、コードに見当たらないもの</h3>
+  <ul class="todo">
+    <li class="c-ui"><b>（項目の名前）</b><span class="st">仕様の節</span><br>（ここに要点を書く。）</li>
+  </ul>
+
+  <p class="next">それぞれの機能がいつ・どういう理由で入ったかは、カードの日付のリンクか、左のインデックスから日を選ぶと読める。</p>
+</main>
+<script src="../assets/config.js"></script>
+<script src="../assets/page.js"></script>
+<script src="../assets/features.js"></script>
+</body>
+</html>
