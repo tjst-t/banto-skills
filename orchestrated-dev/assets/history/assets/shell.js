@@ -112,12 +112,29 @@
       }
     }
     document.title = (target === "top" ? "全体像" : target === "features" ? "機能の一覧" : target) + "：" + TITLE;
-    index.classList.remove("open");
-    menu.setAttribute("aria-expanded", "false");
+    setMenu(false);
+  }
+  // 狭い画面の「日付」のボタン：一覧を開く・閉じる
+  function setMenu(open) {
+    index.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+    menu.textContent = open ? "閉じる" : "日付";
+    if (open) {
+      var cur = index.querySelector("[aria-current=page]");
+      index.scrollTop = 0;
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center" });
+    }
   }
   menu.addEventListener("click", function () {
-    var open = index.classList.toggle("open");
-    menu.setAttribute("aria-expanded", open ? "true" : "false");
+    setMenu(!index.classList.contains("open"));
+  });
+  // いま開いている日をもう一度押したとき（hash が変わらない）も閉じる
+  index.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='#']");
+    if (a && index.classList.contains("open")) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && index.classList.contains("open")) { setMenu(false); menu.focus(); }
   });
   window.addEventListener("hashchange", show);
   show();
