@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// AI スロップの癖のうち、機械で見つけやすいものを行番号つきで出す。
+// AI スロップの癖のうち、ツールで検出しやすいものを行番号つきで出す。
 // 使い方: node slop-scan.mjs <ファイルかフォルダ> [...]
 // 見つかったものは「直すべき候補」で、すべてが誤りではない。
 // 終了コード: 候補が無ければ 0、あれば 1、引数の誤りは 2。
@@ -56,14 +56,14 @@ const rules = [
   },
   {
     id: "feature-check",
-    message: "いまのブラウザに必ずある機能の存在の確認。確かめずに使う",
+    message: "現在のブラウザに必ずある機能の存在チェック。チェックせずにそのまま使う",
     test: (line) =>
       /["'](ResizeObserver|IntersectionObserver|MutationObserver|fetch|Promise|requestAnimationFrame|matchMedia)["']\s+in\s+window/.test(line) ||
       /typeof\s+(window\.)?(ResizeObserver|IntersectionObserver|MutationObserver|fetch|Promise|requestAnimationFrame)\s*[!=]==?\s*["']undefined["']/.test(line),
   },
   {
     id: "scroll-listener",
-    message: "scroll イベントの JS。スクロール連動の動きなら animation-timeline: scroll() / view() で書けないか",
+    message: "scroll イベントの JS。スクロール連動のアニメーションなら animation-timeline: scroll() / view() で書けないか",
     test: (line) => /addEventListener\(\s*["']scroll["']/.test(line) || /\bonscroll\s*=/.test(line),
   },
   {
@@ -103,7 +103,7 @@ const rules = [
   },
   {
     id: "fine-number",
-    message: "細かすぎる数。体感に差が無ければ丸める（0.31s → 0.3s、scale(1.078) → 1.1）",
+    message: "細かすぎる数値。体感に差が無ければ丸める（0.31s → 0.3s、scale(1.078) → 1.1）",
     test: (line) =>
       /(?<![\w.])\d*\.\d{2,}s\b/.test(line.replace(/(?<![\w.])\d*\.\d5s\b/g, "")) ||
       /scale\(\s*\d*\.\d{3,}/.test(line),
@@ -165,7 +165,7 @@ for (const file of files) {
 
 console.log("");
 if (total === 0) {
-  console.log(`${files.length} 個のファイルで、機械で拾える癖は見つかりませんでした（見た目と文章は点検表で確かめてください）。`);
+  console.log(`${files.length} 個のファイルで、ツールで検出できる癖は見つかりませんでした（見た目と文章は点検表で確かめてください）。`);
   process.exit(0);
 }
 console.log(`${files.length} 個のファイルで ${total} 件の候補:`);

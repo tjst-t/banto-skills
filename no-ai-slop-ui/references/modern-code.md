@@ -1,8 +1,8 @@
-# いまの書き方（CSS・HTML・JS）
+# モダンな書き方（CSS・HTML・JS）
 
 AI は古いコードを多く学んでいるので、指定しないと古い書き方・余計な書き方をする。ここに挙げる書き方を既定にする。プロジェクトに対応ブラウザや書き方の決まりがあれば、そちらが先。
 
-対応ブラウザの情報は変わるので、使う前に Baseline（https://web.dev/baseline）か MDN で確かめる。下の「対応」は 2026年12月に調べた時点のもの。Chrome チームの Modern Web Guidance（https://github.com/GoogleChrome/modern-web-guidance）も、機能ごとのいまの書き方の参考になる。
+対応ブラウザの情報は変わるので、使う前に Baseline（https://web.dev/baseline）か MDN で確かめる。下の「対応」は 2026年12月に調べた時点のもの。Chrome チームの Modern Web Guidance（https://github.com/GoogleChrome/modern-web-guidance）も、機能ごとのモダンな書き方の参考になる。
 
 ## CSS
 
@@ -45,9 +45,9 @@ color: rgb(0 0 0 / 50%);
 @media (width > 600px) { … }
 ```
 
-部品の大きさで変えるなら、メディアクエリーより `@container` を使う。
+コンポーネントの大きさで変えるなら、メディアクエリーより `@container` を使う。
 
-### スクロールに連動する動き
+### スクロール連動のアニメーション
 
 ```css
 /* JS の scroll イベントで進み具合を計算する代わりに */
@@ -66,7 +66,7 @@ color: rgb(0 0 0 / 50%);
 }
 ```
 
-対応：Chrome・Edge・Safari 26 以降。Firefox は確かめてから使う。動かないブラウザでも中身が見える形（最後の状態が既定）にしておく。
+対応：Chrome・Edge・Safari 26 以降。Firefox は確かめてから使う。動かないブラウザでも内容が見える形（最後の状態が既定）にしておく。
 
 ### 数値を丸める
 
@@ -76,7 +76,7 @@ color: rgb(0 0 0 / 50%);
 
 - 余白・大きさは論理プロパティ（`margin-inline`・`padding-block`・`inset`）
 - 見出しの折り返しは `text-wrap: balance`、本文は `text-wrap: pretty`
-- 影・角丸・余白は、すべての部品に同じ値を付けない。情報の重さで段を分ける
+- 影・角丸・余白は、すべてのコンポーネントに同じ値を付けない。情報の重要度で階層を分ける
 
 ## HTML
 
@@ -100,8 +100,8 @@ color: rgb(0 0 0 / 50%);
 
 - `<dialog>` を `showModal()`（または `command="show-modal"`）で開くと、背景の操作の無効化・フォーカスの扱い・`Esc` で閉じるがブラウザで済む。`role="dialog"`・`aria-modal` を足さない
 - `command` / `commandfor`：Chrome・Edge 135、Firefox 144、Safari 26.2 で対応（2025年12月に Baseline）
-- `closedby="any"`（外側を押しても閉じる）：Chrome・Edge 134、Firefox 141 で対応。Safari は 2026年12月の時点で正式版に入っていない（27.3 のベータで対応）。Safari で外側を押して閉じる必要があるなら、`'closedBy' in HTMLDialogElement.prototype` が偽のときだけ背景のクリックで閉じる処理を足す。閉じさせたくない（入力中の内容を守る）ときは `cancel` イベントで守る
-- 小さな吹き出し・メニューは `popover` 属性（`popovertarget`）で作る
+- `closedby="any"`（外側を押しても閉じる）：Chrome・Edge 134、Firefox 141 で対応。Safari は 2026年12月の時点で正式版に入っていない（27.3 のベータで対応）。Safari で外側を押して閉じる必要があるなら、`'closedBy' in HTMLDialogElement.prototype` が偽のときだけ背景のクリックで閉じる処理を足す。閉じさせたくない（入力中の内容を保護する）ときは `cancel` イベントで防ぐ
+- ポップオーバー・メニューは `popover` 属性（`popovertarget`）で作る
 
 ### ARIA は最後の手段
 
@@ -127,13 +127,13 @@ color: rgb(0 0 0 / 50%);
 </fieldset>
 ```
 
-- `aria-label` が要るのは、同じ種類の目印（`nav` が2つ以上など）を見分けるとき、文字の無いボタン（アイコンだけ）のときなど
+- `aria-label` が要るのは、同じ種類のランドマーク（`nav` が2つ以上など）を見分けるとき、文字の無いボタン（アイコンだけ）のときなど
 - `div` に `role="button"` を付けず `<button>`、開閉は `<details>` / `<summary>`
 - 付けたら、キーボードとスクリーンリーダー（VoiceOver・NVDA など）で実際に操作して確かめる
 
 ## JavaScript
 
-### いまのブラウザにある機能を確かめない
+### 現在のブラウザにある機能は存在チェックをしない
 
 ```js
 // 古い
@@ -145,7 +145,7 @@ if (CSS.supports("display", "grid")) { … }   // そもそも grid なら確か
 const ro = new ResizeObserver(cb);
 ```
 
-`CSS`・`ResizeObserver`・`IntersectionObserver`・`fetch`・`Promise`・`URL`・`structuredClone` などは、確かめる分岐を書かない。確かめるのは、Baseline になっていない新しい機能だけ。
+`CSS`・`ResizeObserver`・`IntersectionObserver`・`fetch`・`Promise`・`URL`・`structuredClone` などは、存在チェックを書かない。存在チェックが要るのは、Baseline になっていない新しい機能だけ。
 
 ### Three.js
 
