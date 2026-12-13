@@ -1,5 +1,5 @@
 /* 開発の記録：共通のスタイル（シェルと各ページ）
-   考え方：部品の領域ごとに決まった色を持ち、インデックス・図・見出しのすべてで同じ色が同じ領域を指す。
+   考え方：コンポーネントの領域ごとに決まった色を持ち、インデックス・図・見出しのすべてで同じ色が同じ領域を指す。
    領域の色（--a-<キー>）と、領域のクラス（SVG の .<キー>、HTML の .c-<キー>）は assets/areas.css にある。 */
 
 :root {
@@ -174,7 +174,7 @@ figcaption { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; max-width:
 .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .fig-pair > figure { margin: 0; }
 
-/* SVG の部品（図ではこのクラスを使い、色は CSS 変数で切り替える） */
+/* SVG の要素（図ではこのクラスを使い、色は CSS 変数で切り替える） */
 svg text { font-family: var(--sans); fill: var(--ink); font-size: 13px; }
 svg .t-s { font-size: 11px; fill: var(--ink-2); }
 svg .t-b { font-weight: 700; }

@@ -59,8 +59,8 @@
   }
 </style>
 </head>
-<!-- 全体像のページのひな形。「ここに〜を書く」のコメントの所を、その Project の中身に置き換える。
-     数値は HTML に直接書かず、data-stat="<キー>" の要素に assets/stats.js から入る（キーは stats.js の中身のとおり。
+<!-- 全体像のページのひな形。「ここに〜を書く」のコメントの所を、その Project の内容に置き換える。
+     数値は HTML に直接書かず、data-stat="<キー>" の要素に assets/stats.js から入る（キーは stats.js の内容のとおり。
      例 commits・activeDays・now.lines・now.<lines や counts のキー>・tags.<キー>.count・backlog.task.done）。
      図の領域のクラスは history.config.json の areas のキー（下の例の core・data・ui・dev は書き換える）。 -->
 <body data-date="top">
@@ -80,13 +80,13 @@
       <div class="asof">データの時点 <span data-stat="generatedAt">—</span><br>main の <span class="hash" data-stat="head">—</span></div>
     </div>
     <!-- ここに、システムが何をするものか・状態のマスターはどこか・仕様のマスターの文書はどれか、を 2〜4 文で書く -->
-    <p class="lede">（ここにシステムの概要を書く。何を提供するか、主な部品は何か、仕様のマスターはどの文書か。）</p>
+    <p class="lede">（ここにシステムの概要を書く。何を提供するか、主なコンポーネントは何か、仕様のマスターはどの文書か。）</p>
   </header>
 
-  <!-- ===== 構成図：いまの構成を 1 枚の図にする。層（帯）ごとに領域の色を付け、部品の箱と主な流れの矢印を置く ===== -->
+  <!-- ===== 構成図：いまの構成を 1 枚の図にする。レイヤー（帯）ごとに領域の色を付け、コンポーネントの箱と主な流れの矢印を置く ===== -->
   <figure class="hero">
-    <svg viewBox="0 0 960 330" role="img" aria-label="構成図の例。上から入口、中核、データの層">
-      <g class="ui"><rect class="band" x="0" y="0" width="960" height="100"/><text class="band-l" x="20" y="24">入口</text></g>
+    <svg viewBox="0 0 960 330" role="img" aria-label="構成図の例。上から UI、コア、データのレイヤー">
+      <g class="ui"><rect class="band" x="0" y="0" width="960" height="100"/><text class="band-l" x="20" y="24">UI</text></g>
       <g class="core"><rect class="band" x="0" y="100" width="960" height="120"/><text class="band-l" x="20" y="124">中核</text></g>
       <g class="data"><rect class="band" x="0" y="220" width="960" height="110"/><text class="band-l" x="20" y="244">データ</text></g>
 
@@ -95,7 +95,7 @@
         <rect class="tint" x="560" y="34" width="220" height="48" rx="6"/><text x="670" y="63" text-anchor="middle" class="t-b">API</text>
       </g>
       <g class="core">
-        <rect class="tint" x="560" y="140" width="220" height="56" rx="6"/><text x="670" y="164" text-anchor="middle">部品 A</text><text x="670" y="182" text-anchor="middle" class="t-s">役割をひとことで</text>
+        <rect class="tint" x="560" y="140" width="220" height="56" rx="6"/><text x="670" y="164" text-anchor="middle">コンポーネント A</text><text x="670" y="182" text-anchor="middle" class="t-s">役割をひとことで</text>
       </g>
       <g class="data">
         <rect class="tint" x="560" y="258" width="220" height="52" rx="6"/><text x="670" y="289" text-anchor="middle">データベース</text>
@@ -137,15 +137,15 @@
   <h2>主な流れ</h2>
   <div class="flows">
     <h3>（流れの名前）<small>仕様の節</small></h3>
-    <p class="prose">（ここに、要求がどの部品をどの順に通り、状態がどこに書かれるかを書く。）</p>
+    <p class="prose">（ここに、要求がどのコンポーネントをどの順に通り、状態がどこに書かれるかを書く。）</p>
   </div>
 
-  <!-- ===== 部品の一覧 ===== -->
-  <h2>部品</h2>
+  <!-- ===== コンポーネントの一覧 ===== -->
+  <h2>コンポーネント</h2>
   <table class="parts">
-    <thead><tr><th>部品</th><th>役割</th></tr></thead>
+    <thead><tr><th>コンポーネント</th><th>役割</th></tr></thead>
     <tbody>
-      <tr class="c-core"><td><i></i>部品 A</td><td>（ここに役割を書く）</td></tr>
+      <tr class="c-core"><td><i></i>コンポーネント A</td><td>（ここに役割を書く）</td></tr>
     </tbody>
   </table>
 

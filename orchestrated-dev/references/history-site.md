@@ -1,51 +1,51 @@
 # HTML の資料（全体像・機能一覧・日ごとの開発状況）
 
-開発の状況を、エンジニアがブラウザで読める静的な HTML の資料として持ち、常設の Fork が毎日更新する。この Skill の `assets/history/` に、資料の一式（スクリプトとひな形）を同梱している。取り込み先のリポジトリにコピーし、設定ファイル 1 つを書いて使う。設定の記入例は `examples/history.config.example.json`。
+開発の状況を、エンジニアがブラウザで読める静的な HTML の資料として持ち、常設の Fork が毎日更新する。この Skill の `assets/history/` に、資料の一式（スクリプトとひな形）を同梱している。導入先のリポジトリにコピーし、設定ファイル 1 つを書いて使う。設定の記入例は `examples/history.config.example.json`。
 
 ## 同梱しているもの
 
-`assets/history/` をそのまま取り込み先の資料のフォルダ（既定 `docs/history/`）にコピーする。ファイルを開くだけで表示でき、外部の CDN・フォント・スクリプトは使わない（`file://` でも動く）。
+`assets/history/` をそのまま導入先の資料のフォルダ（既定 `docs/history/`）にコピーする。ファイルを開くだけで表示でき、外部の CDN・フォント・スクリプトは使わない（`file://` でも動く）。
 
-| ファイル | 中身 |
+| ファイル | 内容 |
 |---|---|
 | `history.config.json` | Project ごとの値（題・タイムゾーン・開始日・領域の区分と色・Backlog の読み方・集計する数値）。`<…>` と例の値を書き換える |
 | `README.md` | 資料のフォルダに置く手順書のひな形（構成・設定・毎日の更新の手順・書き方）。`<…>` を Project の値にする。自動化の指示はこれを読ませる |
-| `index.html` | 入口。左に月で折りたためる日付の一覧、右に選んだページ。日を足しても編集しない |
+| `index.html` | トップページ。左に月で折りたためる日付の一覧、右に選んだページ。日を足しても編集しない |
 | `pages/top.html` | 全体像のひな形。構成図は「ここに書く」の最小の例、数値と推移は `assets/stats.js` から自動で入る |
 | `pages/features.html` | 機能一覧のひな形。領域ごとの節に機能のカードを並べると、タイル・目次・件数は `assets/features.js` が作る |
-| `pages/_template.html` | 日ごとのページのひな形（構成図・シーケンス図・前後の比較・状態遷移の SVG の部品の例） |
+| `pages/_template.html` | 日ごとのページのひな形（構成図・シーケンス図・前後の比較・状態遷移の SVG の要素の例） |
 | `assets/` | 共通のスタイル（`style.css`）と、一覧・ページ・全体像・機能一覧のスクリプト。`config.js`・`areas.css`・`stats.js` は `collect.py` が書き出す |
 | `tools/collect.py` | 材料を集めるスクリプト（Python 3.9 以上の標準ライブラリだけ）。`config`・`days`・`missing`・`day`・`areas`・`setday`・`stats` |
 | `tools/page-brief.md` | 日ごとのページをサブエージェントに書かせるときの指示のひな形 |
 | `tools/layout-check.js` | 図の文字のはみ出しと重なりを確認する、ブラウザで実行するスクリプト |
 
-Skill のファイルは取り込み先で直接実行できないことがあるので、必ずコピーしてから使う。コピーしたあとは取り込み先のファイルとして直してよい（Skill の側を変えても自動では反映されない）。
+Skill のファイルは導入先で直接実行できないことがあるので、必ずコピーしてから使う。コピーしたあとは導入先のファイルとして直してよい（Skill の側を変えても自動では反映されない）。
 
 ## 最初に作るとき
 
 1. **常設の Fork を立てる**：`delegate_forks` で「開発の履歴」の Fork を立て、worktree とブランチ（例 `.worktrees/history`・`history`）を持たせる。以下はその Fork が行う
-2. **コピーする**：Skill の `assets/history/` の中身を、worktree の `docs/history/` にコピーする（例 `mkdir -p docs/history && cp -r <Skill のパス>/assets/history/. docs/history/`。Skill のファイルが手元にない環境では、Skill の資源を読んで同じ構成で書き出す）
+2. **コピーする**：Skill の `assets/history/` の内容を、worktree の `docs/history/` にコピーする（例 `mkdir -p docs/history && cp -r <Skill のパス>/assets/history/. docs/history/`。Skill のファイルが手元にない環境では、Skill のリソースを読んで同じ構成で書き出す）
 3. **設定を書く**：`docs/history/history.config.json` を Project に合わせる
    - `title`・`project`・`timezone`・`startDate`（開発の開始の日）・`ref`
    - `areas`：領域の区分を 5〜8 個。`key`（英小文字・数字）・`name`・`color`・`colorDark`・`paths`（その領域に入るパスの前置きか glob。当たったもののうち最も長いパターンの領域になる）。文書・テストの基盤などは `weight` を小さく（例 0.25）し、どれにも当たらないパスの行き先に `"default": true` を付ける
    - `backlog`：Banto の Backlog を git のブランチに保存している場合は `{"gitRef": "<ブランチ>", "path": "<ファイル>"}`、作業ツリーのファイルなら `{"file": "<パス>"}`、使わなければ `null`
-   - `stats`：行数の区分（`lines`）、パスの数（`counts`。例：バイナリの数、E2E の段階の数）、数えるタグ（`tags`）、全体像の推移のグラフの段（`trend`）。例は `examples/history.config.example.json`
+   - `stats`：行数の区分（`lines`）、パスの数（`counts`。例：バイナリの数、E2E の段階の数）、数えるタグ（`tags`）、全体像の推移のグラフの定義（`trend`）。例は `examples/history.config.example.json`
 4. **設定を反映して確認する**：`python3 -I docs/history/tools/collect.py config`（`assets/config.js` と `assets/areas.css` を書き出す）→ `collect.py days`（日ごとのコミット数が出ること）→ `collect.py stats`
 5. **README を書く**：`docs/history/README.md` の `<…>` を Project の値にする（worktree・用語の確認のコマンド・コミットメッセージの決まり・仕様のマスターの文書・領域の表）。`tools/page-brief.md` の `<…>` も同じく書き換える
 6. **ひな形の例を書き換える**：`pages/_template.html`・`top.html`・`features.html` の領域のクラス（例の `core`・`data`・`ui`・`dev`）を設定の `areas` のキーにする
-7. **最初のページを作る**：開発の開始の日から今日まで、`collect.py day <日付>` の材料からページを書き、`collect.py setday` で一覧に登録する（日数が多ければサブエージェントに日ごとに書かせる。指示は `tools/page-brief.md`）。続いて全体像（`top.html` の構成図・概要・主な流れ・部品）と機能一覧（`features.html` のカード）を書く
+7. **最初のページを作る**：開発の開始の日から今日まで、`collect.py day <日付>` の材料からページを書き、`collect.py setday` で一覧に登録する（日数が多ければサブエージェントに日ごとに書かせる。指示は `tools/page-brief.md`）。続いて全体像（`top.html` の構成図・概要・主な流れ・コンポーネント）と機能一覧（`features.html` のカード）を書く
 8. **配信する**：`startService` で静的に配信する（例 `python3 -m http.server <ポート> --directory docs/history`。ポートはほかのサービスと重ならないものにする）。ブラウザで一覧・ページの切り替え・全体像・機能一覧を開き、コンソールにエラーがないこと、`tools/layout-check.js` で図の文字のはみ出しがないことを確認する。人が外から見る必要があれば `publishService` で公開を申請する（公開は人が承認する）
 9. **main に入れる**：資料のフォルダだけの文書のコミットにし、Project のマージの決まりに従う
 10. **毎日の更新の自動化を作る**：下のひな形
 
 ## 書き方
 
-書き方の決まりは、同梱の `README.md` の「書き方」にある（取り込み先の README としてそのまま使う）。要点は次のとおり。
+書き方の決まりは、同梱の `README.md` の「書き方」にある（導入先の README としてそのまま使う）。要点は次のとおり。
 
 ### 全体像（top）
 
-- いまの構成を 1 枚の図にする（部品・役割・ネットワークの面・プロセス）。その下に、主な数値・推移（自動）、主な流れ、部品の一覧を置く
-- 新しい部品・役割・プロセスが増えた日に、図と説明を更新する。数値は毎日 `collect.py stats` で更新する
+- いまの構成を 1 枚の図にする（コンポーネント・役割・ネットワークの面・プロセス）。その下に、主な数値・推移（自動）、主な流れ、コンポーネントの一覧を置く
+- 新しいコンポーネント・役割・プロセスが増えた日に、図と説明を更新する。数値は毎日 `collect.py stats` で更新する
 
 ### 機能一覧（features）
 
@@ -82,7 +82,7 @@ Skill のファイルは取り込み先で直接実行できないことがあ�
 毎日の「開発の履歴の更新」です。前の会話を覚えていなくても、次の手順で実行してください。
 
 ■ 目的
-<Project 名>（リポジトリ <パス>）の開発の履歴を説明する静的な HTML の資料 <docs/history/> を、main の最新に合わせて更新する。入口は index.html、全体像は pages/top.html、機能一覧は pages/features.html、日ごとのページは pages/<日付>.html。手順と書き方の決まりは <docs/history/README.md> にある。最初にそれを読み、そのとおりに行う。
+<Project 名>（リポジトリ <パス>）の開発の履歴を説明する静的な HTML の資料 <docs/history/> を、main の最新に合わせて更新する。トップページは index.html、全体像は pages/top.html、機能一覧は pages/features.html、日ごとのページは pages/<日付>.html。手順と書き方の決まりは <docs/history/README.md> にある。最初にそれを読み、そのとおりに行う。
 
 ■ 手順（要約）
 1. worktree <場所>（ブランチ <history>）で作業する。なければ main から作り、あれば main に rebase する。main の作業ツリーでは編集しない。

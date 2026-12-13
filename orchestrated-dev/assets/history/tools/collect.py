@@ -30,7 +30,7 @@ from datetime import datetime, timedelta, timezone
 HIST = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_PATH = os.path.join(HIST, "history.config.json")
 
-# 領域のキーに使えない名前（style.css の SVG の部品のクラスと重なるもの）
+# 領域のキーに使えない名前（style.css の SVG の要素のクラスと重なるもの）
 RESERVED = {"box", "box-soft", "ln", "ln-soft", "ln-bug", "life", "bad", "bad-ln", "ok", "grid", "tint", "fill-c",
             "stroke-c", "text-c", "bugc", "bar", "line", "line-2", "cross", "dot", "hit", "band", "card", "wire",
             "page", "entry", "bug", "feat", "partial", "num", "hash", "muted", "small"}
@@ -299,7 +299,7 @@ def cmd_setday(raw):
     keys = ["date", "title", "summary", "commits", "areas", "features", "bugs", "decisions"]
     missing = [k for k in keys if k not in entry]
     if missing:
-        sys.exit(f"欄が足りない: {missing}")
+        sys.exit(f"項目が足りない: {missing}")
     entry = {k: entry[k] for k in keys}
     if sum(entry["areas"].values()) != entry["commits"]:
         print(f"注意: areas の合計 {sum(entry['areas'].values())} が commits {entry['commits']} と一致しない", file=sys.stderr)

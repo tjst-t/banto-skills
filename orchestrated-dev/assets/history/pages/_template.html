@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/areas.css">
 </head>
-<!-- 日ごとのページのひな形。コピーして pages/<日付>.html にし、data-date と中身を書き換える。
+<!-- 日ごとのページのひな形。コピーして pages/<日付>.html にし、data-date と内容を書き換える。
      領域のクラスは history.config.json の areas のキー（下の例の core・data・ui・dev は書き換える）。
      SVG の中は <g class="<キー>">、HTML は class="c-<キー>"。バグは bugc。
      図はインラインの SVG。色は style.css と areas.css のクラスで付け、fill や stroke に色の値を直に書かない（ライト・ダークで切り替わらなくなる）。
@@ -50,7 +50,7 @@
       <dt>仕組み</dt><dd>どう実装したか（データの流れ・表・フロー・API）。</dd>
       <dt>理由</dt><dd>なぜこの案か。採らなかった案があれば、それと理由。</dd>
     </dl>
-    <!-- 構成図の例：部品の箱と矢印。領域の色は g の class で付ける -->
+    <!-- 構成図の例：コンポーネントの箱と矢印。領域の色は g の class で付ける -->
     <figure>
       <svg viewBox="0 0 760 200" role="img" aria-label="構成図の例">
         <g class="ui">
@@ -130,7 +130,7 @@
       <dt>決定</dt><dd>何に決めたか。</dd>
       <dt>理由</dt><dd>比べた案と、選んだ理由。</dd>
     </dl>
-    <!-- タイムラインや状態遷移も同じ部品で描く。状態の箱は rx を大きく、遷移は .ln と #ah -->
+    <!-- タイムラインや状態遷移も同じ要素で描く。状態の箱は rx を大きく、遷移は .ln と #ah -->
     <figure>
       <svg viewBox="0 0 760 110" role="img" aria-label="状態遷移の例">
         <g class="core">

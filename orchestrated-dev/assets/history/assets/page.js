@@ -1,4 +1,4 @@
-// 各ページの共通の部品：body の data-date から、頭の領域の帯（.strata）と前後の日（.pager）を作る。
+// 各ページの共通の処理：body の data-date から、先頭の領域の帯（.strata）と前後の日（.pager）を作る。
 // 日ごとのデータは assets/days.js（window.HISTORY_DAYS）、領域の名前は assets/config.js（window.HISTORY_CONFIG）。
 // ページの中のリンク（a[data-day]）は iframe の外（シェル）を切り替える。
 (function () {
