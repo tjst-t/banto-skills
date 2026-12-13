@@ -5,6 +5,7 @@ Banto で使う Skill の置き場です。
 | Skill | 内容 |
 |---|---|
 | [orchestrated-dev](orchestrated-dev/SKILL.md) | Base Thread が指揮し、Fork Thread が実装する開発の進め方（Backlog、Fork への指示、マージの決まり、定期チェックの自動化、開発の履歴の資料） |
+| [plain-it-japanese](plain-it-japanese/SKILL.md) | AI が作りがちな不自然な和語（「正本」「試し」「札」「口」など）を避け、日本の IT エンジニアがふだん使う言葉で書くための決まりと言い換え表 |
 
 ## 取り込み方
 
