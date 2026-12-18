@@ -21,7 +21,7 @@
 - <計測できる形で。テストの名前、API の応答、文書の節>
 
 ■ 進め方
-1. 最初に set_fork_memory で目的・進め方・Backlog の番号・完了条件を書く。
+1. 最初に Backlog #<番号> を updateItem で status: in-progress に付け直す（Base が in-progress にしてあっても付け直す。そうすると、この Fork が項目の「取り組んだ会話」に残る）。続けて set_fork_memory で目的・進め方・Backlog の番号・完了条件を書く。
 2. worktree <場所>/<名前> とブランチ <名前> を作り、そこで作業する。main の作業ツリーとほかの Fork の作業場所には触らない。
 3. main に入れる前に、main に rebase してから次をすべて実行する。
    - <単体・結合テストのコマンド>

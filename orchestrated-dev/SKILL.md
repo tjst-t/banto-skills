@@ -69,7 +69,7 @@ Base のモデルには、その Project で選べる最も判断力の高いモ
 ### 2. Fork の立て方
 
 - `delegate_forks` で立てる（会話を引き継がない。届くのは最初の指示と Memory だけ）。1 項目 1 Fork を基本にし、小さく関連の強いものは 1 つにまとめてよい
-- 立てる前に Backlog の項目を読み、状態を in-progress にする
+- 立てる前に Backlog の項目を読み、状態を in-progress にする。Fork には最初に同じ項目を in-progress に付け直させる（項目の「取り組んだ会話」に Fork が残る。references/fork-brief.md）
 - 最初の指示は `references/fork-brief.md` のひな形で書く。目的・前提と経緯・決定事項・採らなかった案・変更する場所・完了条件・守る決まり・報告の形をすべて入れる
 - 同じファイル・同じ領域を大きく触る Fork を同時に立てない
 
